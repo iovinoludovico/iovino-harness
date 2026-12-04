@@ -584,3 +584,11 @@ Lezioni annotate con `/core:harness-note`, da rivedere e applicare al plugin cor
 - **Plugin**: core
 - **Tipo**: skill
 - **Stato**: applicata il 2026-11-24: passo sempre attivo (senza `--notify`) in `plugins/core/skills/ship/SKILL.md` §5 quando `docs/deploy.md` dichiara «Build in esercizio: <url>» (polling in background ogni 30 s, tetto 15 min, avviso a fine o allo scadere); `plugins/core/skills/deploy/SKILL.md` 7b chiede a ogni app `GET /healthz` pubblico con `sha` e `commits` e la riga in `docs/deploy.md`. Le app esistenti senza `/healthz` devono aggiungere la route e la riga (ACS-GSSI ha già l'endpoint).
+
+## 2026-12-04 — Prima di una prova vera di invio, leggere chi c'è davvero tra i destinatari
+- **Progetto**: 5zCRM
+- **Cosa è successo**: per provare dal vero un invio automatico (email, SMS, notifiche) il piano prevedeva di usare un gruppo chiamato «test», dando per scontato che contenesse solo l'utente. Una query sui destinatari effettivi, fatta prima di accendere, ha mostrato una seconda persona reale con email e telefono: senza quel controllo avrebbe ricevuto email e SMS di prova. Il nome di un gruppo, di una lista o di un ambiente non dice chi c'è dentro.
+- **Proposta**: riga in `conventions.md` (sezione sulle azioni irreversibili o verso l'esterno): «Prima di una prova vera che spedisce qualcosa a persone (email, SMS, push, webhook verso terzi), leggi i destinatari effettivi con la stessa query o funzione che userà l'invio e mostrali all'utente nella richiesta di conferma (quanti, se sono solo l'utente, eventuali costi); non dedurli dal nome del gruppo o dell'ambiente. Se c'è qualcuno oltre l'utente, proponi come prima opzione una variante che raggiunge solo lui.» Valutare lo stesso passo nella checklist di verifica di `core:ship`/`core:deploy` per le funzioni che inviano.
+- **Plugin**: core
+- **Tipo**: convenzione
+- **Stato**: da valutare
