@@ -592,3 +592,11 @@ Lezioni annotate con `/core:harness-note`, da rivedere e applicare al plugin cor
 - **Plugin**: core
 - **Tipo**: convenzione
 - **Stato**: da valutare
+
+## 2026-12-13 — `core:ship` su un repository remoto vuoto: manca `main` come base della PR
+- **Progetto**: embeddedAirQ
+- **Cosa è successo**: al primo `/core:ship` il repository su GitHub era vuoto (`gh repo view --json isEmpty` → `true`, nessun head in `git ls-remote --heads origin`): non c'era un `main` su cui aprire la PR e la skill non prevede il caso. Pubblicare solo il branch lo avrebbe reso il branch predefinito; pubblicarlo come `main` avrebbe avviato subito il workflow di build, cioè il primo rilascio. Risolto chiedendo all'utente e poi: commit radice vuoto come `main` (`git commit-tree` dell'albero vuoto, messaggio `chore: initialize repository`), `git rebase --onto main --root <branch>`, push di `main` (nessun workflow parte: non contiene ancora file), push del branch, PR, CI, merge con conferma.
+- **Proposta**: nelle precondizioni di `core:ship` (§1) aggiungere il controllo del remoto vuoto prima di `git fetch`/`origin/main..HEAD`: se `git ls-remote --heads origin` non restituisce nulla, chiedere con AskUserQuestion tra «`main` vuoto, poi PR» (consigliato, con i passi sopra e la verifica che l'albero dopo il rebase sia identico a quello di prima), «push diretto su `main`» (dicendo se un workflow su `main` pubblica o fa il deploy), «solo il branch», «non ora». Il push di `main` vuoto rientra nella conferma di quella scelta. Riga anche in `core:project-init`/`conventions.md`: un repository nuovo nasce con un commit iniziale su `main` prima del primo branch di lavoro.
+- **Plugin**: core
+- **Tipo**: skill
+- **Stato**: da valutare
