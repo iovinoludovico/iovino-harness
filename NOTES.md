@@ -600,3 +600,11 @@ Lezioni annotate con `/core:harness-note`, da rivedere e applicare al plugin cor
 - **Plugin**: core
 - **Tipo**: skill
 - **Stato**: da valutare
+
+## 2026-12-15 — Esiti ignorati di una chiamata che può rifiutare: perdita silenziosa di dati
+- **Progetto**: embeddedAirQ
+- **Cosa è successo**: il codice accodava i messaggi in una coda propria e li passava a una libreria che ha a sua volta una coda limitata; il valore di ritorno della chiamata di invio era ignorato, quindi oltre il limite i messaggi più recenti venivano scartati senza log né contatore. I test (con un client finto che accetta tutto) e una prova reale breve erano verdi; se n'è accorta solo la revisione indipendente.
+- **Proposta**: aggiungere a `conventions.md` (e alla lista di controllo dell'agente `core:code-reviewer`) una riga: quando una chiamata verso una libreria o un servizio può rifiutare o scartare (invio, accodamento, scrittura), il suo esito va letto e un rifiuto va contato o registrato; due limiti in cascata sullo stesso flusso vanno ridotti a uno. Nei test, il doppio di prova deve poter rifiutare.
+- **Plugin**: core
+- **Tipo**: convenzione
+- **Stato**: da valutare
