@@ -20,6 +20,26 @@ e `gh pr merge`: è voluto).
   ```text) e con il sì dell'utente committa e prosegui; con il no fermati. File che non appartengono al lavoro del
   branch restano fuori dal commit e vanno detti.
 - `gh auth status` ok. Se `gh` manca o non è autenticato, suggerisci `! brew install gh && gh auth login`.
+- Remoto vuoto (`git ls-remote --heads origin` riesce e non restituisce nulla): manca il `main` su cui aprire la PR, e
+  il primo branch pubblicato diventa il predefinito. Chiedi con AskUserQuestion, dicendo quali workflow in
+  `.github/workflows/` partono su `main` e se pubblicano o fanno il deploy:
+  - «`main` vuoto, poi PR» (consigliata): i passi sotto; la scelta vale come conferma per il push di `main` vuoto;
+  - «push diretto su `main`»: senza PR, e i workflow su `main` partono subito (può essere il primo rilascio);
+  - «solo il branch»: niente PR, resta il branch predefinito finché non si crea `main`;
+  - «non ora»: fermati.
+
+  Passi per `main` vuoto (riscrivono gli SHA del branch, mai pubblicati). Se il lavoro è su `main` locale (solo in
+  questo caso la prima precondizione non ferma), prima `git branch -m main <feat/…>`. Se invece esiste già un `main`
+  locale diverso dal branch, non crearne un altro: mostra cosa contiene e chiedi se pubblicare quello come base.
+  ```bash
+  before=$(git rev-parse 'HEAD^{tree}')
+  git branch main "$(git commit-tree "$(git mktree </dev/null)" -m "chore: initialize repository")"
+  git rebase --rebase-merges --onto main --root
+  test "$before" = "$(git rev-parse 'HEAD^{tree}')" && git push -u origin main
+  ```
+  Se l'albero è diverso o il rebase si ferma, non pubblicare nulla: `git rebase --abort` (o `git reset` al commit di
+  prima, con il sì dell'utente) e riporta il problema. `main` senza file non avvia workflow; poi prosegui dal punto
+  seguente.
 - Il branch ha commit rispetto a `main` (`git log --oneline origin/main..HEAD` dopo `git fetch`); se `main` remoto è
   avanzato, segnalalo e proponi di aggiornare il branch prima di proseguire (merge o rebase solo su richiesta).
 

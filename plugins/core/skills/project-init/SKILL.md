@@ -19,6 +19,9 @@ Obiettivo: un CLAUDE.md **breve** (idealmente sotto le 80 righe) che dica a una 
   si committa e va in `.prettierignore`) e scrivi in «Regole specifiche del progetto»: "Il server MCP `supabase` è il
   database di produzione: si legge soltanto; lo schema cambia solo con le migrazioni e `/core:db-push`".
 - Deploy: Dockerfile, compose, GHCR, Watchtower, script di deploy.
+- Repository senza commit (`git rev-parse --verify HEAD` fallisce): proponi un commit iniziale su `main`
+  (`git commit --allow-empty -m "chore: initialize repository"`) prima del primo branch di lavoro, da pubblicare per
+  primo: senza un `main` sul remoto `/core:ship` non ha una base per la PR.
 - App web: se nome del prodotto, sottotitolo, logo o favicon sono fissi nel codice (intestazione, pagina di login,
   `metadata.title`, file in `public/`) e manca una pagina di branding in amministrazione, segnalalo all'utente e
   scrivilo tra le regole del progetto come lavoro da fare (convenzione «Branding»).

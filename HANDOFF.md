@@ -1,73 +1,76 @@
-# Handoff — Harness dopo la revisione del 2026-11-22 (PR #46, #47): «Stato del rilascio» con i comandi da digitare
-_Aggiornato: 2026-11-22 · branch `main` (`8ba3de0`, PR #47), allineato a `origin/main`_
+# Handoff — Harness: revisione delle note del 2026-12-15, da pubblicare
+_Aggiornato: 2026-12-15 · branch `feat/core-harness-review-2026-12-15` (`2c2d4d8`), 7 commit avanti a `origin/main` (`0cb4c09`, PR #48)_
 
 ## Obiettivo
-Marketplace personale di plugin per Claude Code (`core` 0.28.0, `modeler` 0.40.1). Le due note del 2026-11-21 arrivate
-da kura sono applicate (PR #46 e #47): a fine iterazione il resoconto si chiude con lo «Stato del rilascio» e con i
-comandi da digitare. `NOTES.md` ha 0 note aperte e 2 rinviate.
+Marketplace personale di plugin per Claude Code: su `origin/main` `core` 0.29.0 e `modeler` 0.40.1. Le tre note aperte
+(5zCRM, embeddedAirQ) sono applicate sul branch; manca la pubblicazione, che porta `core` alla 0.30.0.
+`NOTES.md` ha 0 note aperte e 2 rinviate.
 
 ## Stato
-- Fatto (PR #46, `8639134`, `core` 0.27.0): due righe in `plugins/core/context/conventions.md` «Git»: «Stato del
-  rilascio» a fine iterazione (migrazioni e `/core:db-push`, codice e `/core:ship` con PR e CI, cosa è su `main` e in
-  produzione); `/core:ship`, `/core:commit` e `/core:release` le lancia solo l'utente
-  (`disable-model-invocation: true`), quindi si chiede di digitarle invece di rifarne i passi a mano.
-- Fatto (`e915342`): `CLAUDE.md` chiede di chiudere ogni rilascio pubblicato con i comandi per portarlo altrove.
-- Fatto (PR #47, `8ba3de0`, `core` 0.28.0, revisione del 2026-11-22): frase in coda alla riga «A fine iterazione» di
-  `conventions.md` «Git»: se restano passi, i comandi da digitare uno per riga, nell'ordine di esecuzione, con la
-  condizione quando non è «subito». Nota 2026-11-21 segnata applicata in `NOTES.md`.
-- Verificato (2026-11-22, sul branch dopo il commit `chore(release)`, Postgres spento): `python3 -m unittest discover
-  -s tests` → 26 OK; `-s plugins/modeler/tests` → 130 OK, 10 saltati (quelli con `MODELER_PG`); `claude plugin
-  validate .` → passed. Non eseguiti: `node --test plugins/modeler/tests/*.test.mjs` (modeler non toccato). Nessuna CI
-  nel repository.
-- Su questo computer: `claude plugin update core@iovino-harness` dice 0.28.0; `./install.sh` non rieseguito dopo la
-  PR #47; la sessione della revisione caricava ancora le skill della 0.26.0 (serve `/reload-plugins` o riavvio). File
-  di riserva delle note vuoto.
+- Fatto (`2abf965`): riga in `plugins/core/context/conventions.md` «Lavoro sul codice»: prima di una prova che spedisce
+  davvero qualcosa, leggere i destinatari effettivi e mostrarli nella conferma.
+- Fatto (`53dc8c3`): caso «Remoto vuoto» in `plugins/core/skills/ship/SKILL.md` §1 (scelta dell'utente; `main` vuoto,
+  rebase `--root`, confronto dell'albero) e riga sul commit iniziale in `plugins/core/skills/project-init/SKILL.md` §1.
+- Fatto (`68eadbb`): punto 11 «Esiti ignorati» in `plugins/core/agents/code-reviewer.md` e riga breve in
+  `conventions.md`.
+- Fatto (`2c2d4d8`): decisioni registrate in `NOTES.md`.
+- Già su `origin/main` (PR #48, 2026-11-24, `core` 0.29.0): `core:ship` §5 avvisa quando la produzione gira la build del
+  merge, se l'app dichiara «Build in esercizio: <url>».
+- Verificato (2026-12-15, prima di ognuno dei tre commit `feat`): `python3 -m unittest discover -s tests` → 26 OK;
+  `-s plugins/modeler/tests` → 130 OK, 10 saltati (quelli con `MODELER_PG`); `claude plugin validate .` → passed.
+  Comandi del remoto vuoto provati su un remoto locale temporaneo, con un commit di merge: albero identico. Non
+  eseguiti: `node --test plugins/modeler/tests/*.test.mjs` (modeler non toccato). Nessuna CI nel repository.
+- Non pubblicato: tutto il branch, compresi i 3 `docs(notes)` (`58e0f60`, `9515143`, `12cba55`) che sono anche sul `main`
+  locale. Nessuna PR; commit `chore(release)` non ancora creato.
 - Non committato: questo `HANDOFF.md`.
-- Modellatore nei cloni locali (dato del 2026-11-21, non ricontrollato): order-management, invitations-af e ACS-GSSI
-  0.40.0; LudoActivityManager 0.39.0; modeler-sandbox 0.36.2. Nessuna ha la 0.40.1.
+- Su questo computer sono installati `core` 0.29.0 e `modeler` 0.40.1. File di riserva delle note vuoto.
+- Modellatore nei cloni locali (2026-12-15): order-management e invitations-af 0.40.1; ACS-GSSI 0.40.0;
+  LudoActivityManager 0.39.0; modeler-sandbox 0.36.2.
 
 ## Decisioni
-- **Skill `/core:next-steps` non fatta** (PR #47) — ricavare i passi dallo stato reale duplicherebbe i controlli di
-  `core:ship` §1 e `core:db-push` §1, e il tag dell'APK è specifico di kura; si riprende solo se la riga in
-  `conventions.md` non basta.
-- **Le skill di pubblicazione restano a sola invocazione dell'utente** (PR #46) — è voluto; le skill di progetto che
-  rimandano a `/core:ship` chiedono all'utente di digitarla.
-- Dalla revisione del 2026-11-20, ancora valide: un blocco scritto a mano non si riscrive mai intero (`apply --write`
-  si ferma, resta `--rewrite`); regola del server MCP solo per Supabase; `harness-note` committa ma non pubblica;
-  branding = nome, sottotitolo, logo, favicon.
-- **Rinviate**: nota 2026-10-19 (trigger del massimo delle collezioni, al primo progetto con `upper` finito); pagina e
-  tabella di branding nel kit di `modeler:install` (alla prima app nuova). Condizioni non ricontrollate il 2026-11-22.
+- **Destinatari: solo la convenzione**, niente passo in `core:ship`/`core:deploy` (sarebbe un doppione) né hook (un invio
+  non si riconosce in modo affidabile da un comando).
+- **Remoto vuoto: niente riga in `conventions.md`** — il caso capita una volta per repository, non vale un costo in ogni
+  sessione.
+- **Esiti ignorati: revisore e convenzione** — il revisore trova il difetto, la riga breve guida chi scrive il codice.
+- Dalle revisioni precedenti, ancora valide: `/core:ship`, `/core:commit` e `/core:release` le lancia solo l'utente;
+  skill `/core:next-steps` non fatta (si riprende solo se lo «Stato del rilascio» non basta); un blocco scritto a mano
+  non si riscrive mai intero (`apply --write` si ferma, resta `--rewrite`); regola del server MCP solo per Supabase;
+  `harness-note` committa ma non pubblica; branding = nome, sottotitolo, logo, favicon.
+- **Rinviate** (condizioni ricontrollate il 2026-12-15 nei cloni locali, non avverate): trigger del massimo delle
+  collezioni, al primo progetto con `upper` finito (nota 2026-10-19); pagina e tabella di branding nel kit di
+  `modeler:install`, alla prima app nuova (nota 2026-11-20).
 
 ## Problemi aperti
-- Le convenzioni dello «Stato del rilascio» sono istruzioni senza test: vanno osservate in una sessione vera di un'app
-  (kura è il caso d'origine).
-- L'importazione del file di riserva in `harness-review` §1 non è ancora stata provata con note presenti (il
-  2026-11-22 il file era vuoto).
-- `find_harness_clone` cerca solo in `~/Documents/GitHub/`: su un computer con i repository altrove serve l'opzione
-  `harness_repo`; sugli altri computer può essere ancora vuota (la imposta `./install.sh` dopo `git pull`).
-- L'avviso del server MCP dipende dal formato di `~/.claude.json` (`mcpServers`, `projects.<path>.mcpServers`): visto
-  solo nel test.
+- Dopo lo squash della PR il `main` locale avrà ancora i 3 `docs(notes)`: `git pull --ff-only` (ultimo passo di
+  `core:ship` §5) fallirà. Verificare che `NOTES.md` su `origin/main` li contenga, poi riallineare `main` a
+  `origin/main` (`git reset --hard`, con conferma). Può ripetersi a ogni revisione, perché `harness-note` committa sul
+  `main` locale: la skill non lo prevede.
+- Il caso «Remoto vuoto» non è ancora stato provato con `/core:ship` su un repository GitHub vero.
+- Le convenzioni nuove e lo «Stato del rilascio» sono istruzioni senza test: vanno osservate in sessioni vere.
+- L'importazione del file di riserva in `harness-review` §1 non è mai stata provata con note presenti.
+- `find_harness_clone` cerca solo in `~/Documents/GitHub/`: con i repository altrove serve l'opzione `harness_repo`.
+- L'avviso del server MCP dipende dal formato di `~/.claude.json`: visto solo nel test.
 - Ereditati e non ricontrollati: order-management usa ancora il flag `accountingChecked` invece di una regione;
   `--yes` in `modeler-release.yml` mai visto in un run vero; primo run di `modeler-apply`/`modeler-release`; avviso dei
   ruoli e riquadri delle regioni non visti nel browser; `psql` assente sul Mac (shim sotto); `guard_harness_edit` solo
-  Edit/Write; cartella `help/` non tracciata; `MAX_ROWS` non si applica al box `Role`.
+  Edit/Write; `MAX_ROWS` non si applica al box `Role`; test con `MODELER_PG` non eseguiti dopo la PR #43.
 
 ## Prossimi passi
-1. Qui e nelle sessioni aperte in altri progetti: `/reload-plugins` (o riavvio) per caricare `core` 0.28.0.
-2. Sugli altri computer: `git pull && ./install.sh` nel clone (o `claude plugin marketplace update iovino-harness &&
-   claude plugin update core@iovino-harness`), poi riavvio; controllare che l'inizio sessione non dica «`harness_repo`
-   non è impostata».
-3. Alla prossima iterazione in kura: guardare che il resoconto si chiuda con «Stato del rilascio» e con i comandi
-   nell'ordine giusto; se non basta, riaprire la nota 2026-11-21 per la skill `/core:next-steps`.
-4. Nelle app: `/modeler:install` per la 0.40.1 (ACS-GSSI per prima), poi `npm run model:validate` e `npm run
-   model:drift`; LudoActivityManager è alla 0.39.0.
-5. In ACS-GSSI: rifare con `npm run model:apply -- <proposta> --write` una proposta che cambia una regola e
-   controllare `git diff --stat domain.ecore.yaml`: solo le righe cambiate.
-6. Con Docker acceso: i test con `MODELER_PG` (comandi sotto), mai eseguiti dopo la PR #43.
-7. Prima app nuova con `modeler:install`: riprendere la pagina di branding nel kit.
+1. Committare questo file sul branch, poi `/core:ship`: `release.py --write` (`core` 0.30.0), push, PR, merge dopo
+   conferma.
+2. Riallineare il `main` locale a `origin/main` (vedi «Problemi aperti»).
+3. Qui: `git pull && ./install.sh`, poi `/reload-plugins` nelle sessioni aperte. Altri computer con il clone: lo stesso;
+   senza clone: `claude plugin marketplace update iovino-harness && claude plugin update core@iovino-harness`.
+4. Nelle app sotto la 0.40.1 (ACS-GSSI, LudoActivityManager, modeler-sandbox): `/modeler:install`, poi
+   `npm run model:validate` e `npm run model:drift`.
+5. In ACS-GSSI: rifare con `npm run model:apply -- <proposta> --write` una proposta che cambia una regola e controllare
+   `git diff --stat domain.ecore.yaml`: solo le righe cambiate.
+6. Con Docker acceso: i test con `MODELER_PG` (comandi sotto).
 
 ## Per riprendere
-`cd <clone> && claude` — dopo una modifica ai plugin: `/reload-plugins`.
+`cd <clone> && git switch feat/core-harness-review-2026-12-15 && claude` (il branch esiste solo su questo computer finché
+non è pubblicato). Dopo una modifica ai plugin: `/reload-plugins`.
 Test senza database: `python3 -m unittest discover -s tests && python3 -m unittest discover -s plugins/modeler/tests && node --test plugins/modeler/tests/*.test.mjs && claude plugin validate .`
 Test con database (motore end-to-end, «view as», migrazione dei ruoli; Docker Desktop acceso):
 ```bash
@@ -82,6 +85,6 @@ chmod +x /tmp/pgbin/psql
 PATH=/tmp/pgbin:$PATH MODELER_PG=postgresql://postgres:pg@localhost:55499/postgres python3 -m unittest discover -s plugins/modeler/tests
 docker stop modeler-pg-test
 ```
-File da leggere per primi: `CLAUDE.md`, `NOTES.md` (le due voci del 2026-11-21 e le due rinviate),
-`plugins/core/context/conventions.md` (sezione «Git»), `plugins/core/skills/ship/SKILL.md`,
-`plugins/core/skills/harness-review/SKILL.md`, `plugins/core/scripts/hook.py` (`harness_notes_info`).
+File da leggere per primi: `CLAUDE.md`, `NOTES.md` (le tre voci di dicembre e le due rinviate),
+`plugins/core/skills/ship/SKILL.md` §1, `plugins/core/context/conventions.md` («Lavoro sul codice»),
+`plugins/core/agents/code-reviewer.md`.
