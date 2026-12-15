@@ -591,7 +591,7 @@ Lezioni annotate con `/core:harness-note`, da rivedere e applicare al plugin cor
 - **Proposta**: riga in `conventions.md` (sezione sulle azioni irreversibili o verso l'esterno): «Prima di una prova vera che spedisce qualcosa a persone (email, SMS, push, webhook verso terzi), leggi i destinatari effettivi con la stessa query o funzione che userà l'invio e mostrali all'utente nella richiesta di conferma (quanti, se sono solo l'utente, eventuali costi); non dedurli dal nome del gruppo o dell'ambiente. Se c'è qualcuno oltre l'utente, proponi come prima opzione una variante che raggiunge solo lui.» Valutare lo stesso passo nella checklist di verifica di `core:ship`/`core:deploy` per le funzioni che inviano.
 - **Plugin**: core
 - **Tipo**: convenzione
-- **Stato**: da valutare
+- **Stato**: applicata il 2026-12-15 (branch `feat/core-harness-review-2026-12-15`, commit `feat(core): read the real recipients before a live send test`): riga in `plugins/core/context/conventions.md` «Lavoro sul codice» (destinatari effettivi letti con la stessa query dell'invio e mostrati nella conferma, variante solo per l'utente come prima opzione). Passo in `core:ship`/`core:deploy` non aggiunto: sarebbe un doppione della convenzione.
 
 ## 2026-12-13 — `core:ship` su un repository remoto vuoto: manca `main` come base della PR
 - **Progetto**: embeddedAirQ
@@ -599,7 +599,7 @@ Lezioni annotate con `/core:harness-note`, da rivedere e applicare al plugin cor
 - **Proposta**: nelle precondizioni di `core:ship` (§1) aggiungere il controllo del remoto vuoto prima di `git fetch`/`origin/main..HEAD`: se `git ls-remote --heads origin` non restituisce nulla, chiedere con AskUserQuestion tra «`main` vuoto, poi PR» (consigliato, con i passi sopra e la verifica che l'albero dopo il rebase sia identico a quello di prima), «push diretto su `main`» (dicendo se un workflow su `main` pubblica o fa il deploy), «solo il branch», «non ora». Il push di `main` vuoto rientra nella conferma di quella scelta. Riga anche in `core:project-init`/`conventions.md`: un repository nuovo nasce con un commit iniziale su `main` prima del primo branch di lavoro.
 - **Plugin**: core
 - **Tipo**: skill
-- **Stato**: da valutare
+- **Stato**: applicata il 2026-12-15 (branch `feat/core-harness-review-2026-12-15`, commit `feat(core): ship handles an empty remote, project-init starts from main`): caso «Remoto vuoto» in `plugins/core/skills/ship/SKILL.md` §1 (scelta con AskUserQuestion, `main` vuoto con rebase `--root` e confronto dell'albero; comandi provati su un repository temporaneo con un commit di merge, non ancora su GitHub) e riga sul commit iniziale in `plugins/core/skills/project-init/SKILL.md` §1. Riga in `conventions.md` non aggiunta: il caso capita una volta per repository.
 
 ## 2026-12-15 — Esiti ignorati di una chiamata che può rifiutare: perdita silenziosa di dati
 - **Progetto**: embeddedAirQ
@@ -607,4 +607,4 @@ Lezioni annotate con `/core:harness-note`, da rivedere e applicare al plugin cor
 - **Proposta**: aggiungere a `conventions.md` (e alla lista di controllo dell'agente `core:code-reviewer`) una riga: quando una chiamata verso una libreria o un servizio può rifiutare o scartare (invio, accodamento, scrittura), il suo esito va letto e un rifiuto va contato o registrato; due limiti in cascata sullo stesso flusso vanno ridotti a uno. Nei test, il doppio di prova deve poter rifiutare.
 - **Plugin**: core
 - **Tipo**: convenzione
-- **Stato**: da valutare
+- **Stato**: applicata il 2026-12-15 (branch `feat/core-harness-review-2026-12-15`, commit `feat(core): read the outcome of calls that can refuse`): punto 11 «Esiti ignorati» in `plugins/core/agents/code-reviewer.md` (con i due limiti in cascata) e riga breve in `plugins/core/context/conventions.md` «Lavoro sul codice», dopo quella sulle query Supabase.
